@@ -1,0 +1,17 @@
+/.vs/
+/bin/
+/obj/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.zip
+*.sor
+*.pdf
+*.xlsx
+!/templates/batch-import.xlsx
+*.pem
+*.key
+*.pfx
+license.dat

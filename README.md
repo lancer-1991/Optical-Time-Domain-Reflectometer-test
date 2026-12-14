@@ -1,0 +1,32 @@
+# 模拟 OTDR 学习器
+
+一个免激活的 Windows WinForms 光时域反射仪（OTDR）教学模拟器。支持从 Excel 批量导入任务，生成模拟 SOR 曲线、OTDR 报告 PDF，以及综合测试记录 Excel。
+
+**生成的曲线、损耗、光功率和报告属于模拟数据，仅用于学习和演示，不能用于证明现场测量结果或用于工程验收。** PDF 中的曲线是示意图，同一条光纤的 PDF 和 SOR 波形可能不同。
+
+## 编译与运行
+
+使用 Windows 和 .NET Framework 4.8 Developer Pack。可在 Visual Studio 中直接打开 `OtdrSimulator.csproj`，选择 `Release` 后生成项目。也可以在 Visual Studio 的 Developer PowerShell 中运行：
+
+```powershell
+msbuild .\OtdrSimulator.csproj /t:Rebuild /p:Configuration=Release
+.\bin\Release\OtdrSimulator.exe
+```
+
+已安装 .NET Framework 4.8 Developer Pack 的 Windows 也可以直接使用系统自带的 MSBuild：
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe" .\OtdrSimulator.csproj /t:Rebuild /p:Configuration=Release
+```
+
+项目无需还原 NuGet 包。Microsoft Excel 桌面版仅在将综合测试记录导出为 PDF 时需要。生成 OTDR 曲线 PDF、SOR 和综合测试记录 Excel 均可独立运行。
+
+## 批量导入
+
+1. 打开 [空白导入模板](templates/batch-import.xlsx)，或在程序中选择「导出模板」。
+2. 从第二行填写数据，同一行代表一个批量生成任务。长度单位为 km，芯序范围为 1 到 288。没有接头时将「事件(接头)」填为 `0`。起始时间按年、月、日、时、分、秒分别填写。
+3. 保存后用「导入表格」导入，指定输出目录并选择需要的文件格式。同一个输出目录里，请给不同任务使用不同的「文件名称」或芯序，避免覆盖同名文件。
+
+## 许可证
+
+[MIT License](LICENSE)。
