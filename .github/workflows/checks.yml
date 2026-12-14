@@ -1,0 +1,17 @@
+name: Windows build and import
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild OtdrSimulator.csproj /t:Rebuild /p:Configuration=Release
+      - run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/Smoke.ps1

@@ -1,8 +1,23 @@
 # 模拟 OTDR 学习器
 
+[简体中文](README.md) · [English](README.en.md) · [Contributing](CONTRIBUTING.md) · [v1.0.0](CHANGELOG.md)
+
 一个免激活的 Windows WinForms 光时域反射仪（OTDR）教学模拟器。支持从 Excel 批量导入任务，生成模拟 SOR 曲线、OTDR 报告 PDF，以及综合测试记录 Excel。
 
 **生成的曲线、损耗、光功率和报告属于模拟数据，仅用于学习和演示，不能用于证明现场测量结果或用于工程验收。** PDF 中的曲线是示意图，同一条光纤的 PDF 和 SOR 波形可能不同。
+
+## 对照两组模拟任务
+
+用「导入表格」打开[教学工作簿](examples/training.xlsx)，选择空目录。两组都使用第 1–2 芯，文件名不同。
+
+| 任务 | 长度 | 接头位置 |
+| --- | --- | --- |
+| DEMO-01 | 2 km | 无接头 |
+| DEMO-02 | 5 km | 1.5 km、3.5 km |
+
+仅供模拟教学。对照两组曲线时，请区分接头与光纤末端。
+
+运行方式见[贡献指南](CONTRIBUTING.md)。
 
 ## 编译与运行
 
