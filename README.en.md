@@ -1,8 +1,14 @@
 # OTDR Simulator
 
-[简体中文](README.md) · [English](README.en.md) · [Contributing](CONTRIBUTING.md) · [v1.0.0](CHANGELOG.md)
+[Simplified Chinese](README.md) · [English](README.en.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 A Windows Forms teaching tool for optical time-domain reflectometry. It imports Excel jobs and produces synthetic SOR traces, PDF illustrations and Excel summaries. A PDF curve may differ from its SOR trace. Simulated reports cannot serve as field measurements or acceptance records.
+
+## Official Windows download
+
+Download the ZIP from [GitHub Releases](https://github.com/lancer-1991/Optical-Time-Domain-Reflectometer-test/releases/latest), extract it, and run the EXE. Email the device code shown on first launch to [zhenglan876@gmail.com](mailto:zhenglan876@gmail.com). Paste the reply code into the activation window. Activation works offline and is tied to the current Windows installation.
+
+The project remains open source under the MIT license. The default source build described below runs without activation. Maintainers can build the activation-enabled edition with /p:RequireActivation=true.
 
 ## Compare two simulations
 

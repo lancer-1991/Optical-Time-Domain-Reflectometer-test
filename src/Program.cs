@@ -18,6 +18,9 @@ namespace OtdrSimulator
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+#if REQUIRE_ACTIVATION
+            if (!OfflineActivation.EnsureActivated()) return;
+#endif
             Application.Run(new MainForm());
         }
     }

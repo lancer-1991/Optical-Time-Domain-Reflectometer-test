@@ -1,10 +1,16 @@
 # 模拟 OTDR 学习器
 
-[简体中文](README.md) · [English](README.en.md) · [Contributing](CONTRIBUTING.md) · [v1.0.0](CHANGELOG.md)
+[简体中文](README.md) · [English](README.en.md) · [Contributing](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
-一个免激活的 Windows WinForms 光时域反射仪（OTDR）教学模拟器。支持从 Excel 批量导入任务，生成模拟 SOR 曲线、OTDR 报告 PDF，以及综合测试记录 Excel。
+一个 Windows WinForms 光时域反射仪（OTDR）教学模拟器。支持从 Excel 批量导入任务，生成模拟 SOR 曲线、OTDR 报告 PDF，以及综合测试记录 Excel。
 
 **生成的曲线、损耗、光功率和报告属于模拟数据，仅用于学习和演示，不能用于证明现场测量结果或用于工程验收。** PDF 中的曲线是示意图，同一条光纤的 PDF 和 SOR 波形可能不同。
+
+## 官方 Windows 下载
+
+从 [GitHub Releases](https://github.com/lancer-1991/Optical-Time-Domain-Reflectometer-test/releases/latest) 下载 ZIP，解压并运行 EXE。首次运行请通过 [邮件申请授权码](mailto:zhenglan876@gmail.com)，并附上授权窗口显示的设备码。收到授权码后粘贴到窗口即可离线激活。授权绑定当前 Windows 安装。
+
+仓库源码继续以 MIT 许可证公开，按下方默认指令自行编译的版本可以直接运行。维护者可添加 /p:RequireActivation=true 构建带验签的版本。
 
 ## 对照两组模拟任务
 

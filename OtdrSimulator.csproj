@@ -19,6 +19,11 @@
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <Optimize>true</Optimize>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(RequireActivation)' == 'true'">
+    <DefineConstants>$(DefineConstants);REQUIRE_ACTIVATION</DefineConstants>
+    <OutputPath>bin\$(Configuration)\Licensed\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\Licensed\</IntermediateOutputPath>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -30,6 +35,8 @@
     <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq" />
     <Compile Include="src\Program.cs" />
+    <Compile Include="src\OfflineActivation.cs" Condition="'$(RequireActivation)' == 'true'" />
+    <Compile Include="src\PublisherPublicKey.cs" Condition="'$(RequireActivation)' == 'true'" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
